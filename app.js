@@ -1,11 +1,25 @@
 const express = require('express');
+
 const app = express();
-const port = 3000;
 
+const PORT = process.env.PORT || 3000;
+
+// Home route
 app.get('/', (req, res) => {
-  res.send('Hiii from jenkins, added webhook, we are from 2 Dec Devops batch');
+    res.send('Hello from Node.js and Jenkins!');
 });
 
-app.listen(port, () => {
-  console.log(`App listening at http://localhost:${port}`);
+// Health check route
+app.get('/health', (req, res) => {
+    res.status(200).json({
+        status: 'success',
+        message: 'Application is running'
+    });
 });
+
+// Start server
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
+
+module.exports = app;
