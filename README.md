@@ -36,7 +36,7 @@ node-app/
 ### 1. Clone Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/vebvp/Node.js.git
 ```
 
 ### 2. Navigate to Project
